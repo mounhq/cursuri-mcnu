@@ -1,0 +1,80 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/sabd/1/index.html"
+        ],
+        "createdAt": "2026-11-19T10:44:34.911Z",
+        "reason": "Claude, 2026-11-19: scanner limitation, not the page. It resolves neither padding-block nor clamp(): in a scratch copy, a physical padding:2.5rem 0 cleared 10 of the 11 hits. In the browser each slide has 32-48px between its top hairline and its content (checked at 390px and 560px)."
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "archive/sabd-1.artifact.html"
+        ],
+        "createdAt": "2026-11-19T10:44:34.933Z",
+        "reason": "Claude, 2026-11-19: verbatim copy of the pre-conversion Claude artifact, kept for reference like the other files in archive/. It is outside public/ and never served; the findings describe the old file, which public/sabd/1/index.html replaced."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "archive/sabd-1.artifact.html"
+        ],
+        "createdAt": "2026-11-19T10:44:34.952Z",
+        "reason": "Claude, 2026-11-19: verbatim copy of the pre-conversion Claude artifact, kept for reference like the other files in archive/. It is outside public/ and never served; the findings describe the old file, which public/sabd/1/index.html replaced."
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "archive/sabd-1.artifact.html"
+        ],
+        "createdAt": "2026-11-19T10:44:34.969Z",
+        "reason": "Claude, 2026-11-19: verbatim copy of the pre-conversion Claude artifact, kept for reference like the other files in archive/. It is outside public/ and never served; the findings describe the old file, which public/sabd/1/index.html replaced."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "archive/sabd-1.2026-11-19.html"
+        ],
+        "createdAt": "2026-11-22T10:03:17.369Z",
+        "reason": "Claude, 2026-11-22: scanner limitation. The archived copy links /mcnu.css, which is not beside it in archive/, so the colour tokens do not resolve; the same file scanned with mcnu.css at the site root has no low-contrast finding. Never served."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "archive/sabd-1.2026-11-19.html"
+        ],
+        "createdAt": "2026-11-22T10:03:17.394Z",
+        "reason": "Claude, 2026-11-22: verbatim copy of the lesson version that received feedback, kept for reference in archive/ and never served. The heading sizes come from mcnu.css (.mc-title) and from the deck scale, which the scanner does not resolve."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "archive/sabd-1.square.2026-12-03.html"
+        ],
+        "createdAt": "2026-12-03T09:18:57.363Z",
+        "reason": "Claude, 2026-12-03: scanner limitation, same as archive/sabd-1.2026-11-19.html. Verbatim copy of the square lesson kept in archive/ and never served; it links /mcnu.css, which is not beside it there, so colour tokens and heading sizes do not resolve (detect prints 'could not read linked stylesheet /mcnu.css'). public/sabd/1/index.html, the same page with mcnu.css at the site root, has neither finding."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "archive/sabd-1.square.2026-12-03.html"
+        ],
+        "createdAt": "2026-12-03T09:18:57.396Z",
+        "reason": "Claude, 2026-12-03: scanner limitation, same as archive/sabd-1.2026-11-19.html. Verbatim copy of the square lesson kept in archive/ and never served; it links /mcnu.css, which is not beside it there, so colour tokens and heading sizes do not resolve (detect prints 'could not read linked stylesheet /mcnu.css'). public/sabd/1/index.html, the same page with mcnu.css at the site root, has neither finding."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1059 @@
+{
+  "group": "252",
+  "year": "anul II, Informatică",
+  "read_on": "2026-10-28",
+  "source": "https://cursuri.fmi.unibuc.ro/",
+  "pdf_base": "https://cursuri.fmi.unibuc.ro/api",
+  "calendar_source": "https://drive.google.com/file/d/1S84IK1NVZ4wcDHUdFv3N0W-faggpAgtO/view",
+  "ignored": [
+    {
+      "id": "0560fbb8-b927-47dc-b4a8-f0b14f9598da",
+      "why": "Sisteme de operare, seria 25, fișa din 2025 (Rusu)"
+    },
+    {
+      "id": "a8ff804d-36ae-490c-a1d3-8534b1929ab1",
+      "why": "Opționalul PHP, nu apare în orarul 252 din 2026"
+    },
+    {
+      "id": "f20da829-0105-41d1-aa80-b95e1ff3a6a2",
+      "why": "Rețele de calculatoare, nu e în planul 2026–2027 la anul II"
+    }
+  ],
+  "semesters": [
+    {
+      "n": 1,
+      "name": "Semestrul I",
+      "note": "",
+      "session": {
+        "from": "2027-01-25",
+        "to": "2027-02-14"
+      },
+      "courses": [
+        {
+          "id": "af",
+          "short": "AF",
+          "name": "Algoritmi fundamentali",
+          "color": "#E397B8",
+          "credits": 5,
+          "exam": "E",
+          "exams": [
+            {
+              "date": "2027-01-25",
+              "label": "Examen scris"
+            },
+            {
+              "date": "2027-01-26",
+              "label": "Colocviu"
+            }
+          ],
+          "teachers": "Curs: Lect. dr. Adrian-Marius Dumitran. Seminar și laborator: Dumitran, Asist. drd. Adrian Miclăuș.",
+          "parts": [
+            {
+              "label": "Examen scris",
+              "w": 40,
+              "what": "Examen scris la curs. Trebuie să iei minimum 5."
+            },
+            {
+              "label": "Seminar",
+              "w": 20,
+              "what": "Prezență, activitate și teme. Ai nevoie de minimum 4 prezențe; o donare de sânge ține loc de o prezență în plus."
+            },
+            {
+              "label": "Laborator",
+              "w": 40,
+              "what": "Teme, până la 3 puncte, și examen practic de laborator, până la 9 puncte, în două sesiuni pe an. Nota la laborator e min(10, teme + examen)."
+            }
+          ],
+          "bonus": "Bonus de până la 10% din notă: cel mult 5% la fiecare dintre curs, seminar și laborator, fără să treacă de 10% în total.",
+          "pass": [
+            "Examenul scris ≥ 5, nerotunjit",
+            "Media finală ≥ 5, nerotunjită",
+            "Minimum 4 prezențe la seminar"
+          ],
+          "formula": "0,4 × examen + 0,2 × seminar + 0,4 × min(10, teme + examen de laborator) + bonus",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Examen scris",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "S",
+                "label": "Seminar",
+                "max": 10,
+                "part": 1
+              },
+              {
+                "k": "T",
+                "label": "Teme laborator",
+                "max": 3,
+                "part": 2
+              },
+              {
+                "k": "L",
+                "label": "Examen laborator",
+                "max": 9,
+                "part": 2
+              },
+              {
+                "k": "B",
+                "label": "Bonus, în puncte",
+                "max": 1
+              }
+            ],
+            "fill": [
+              "E/10",
+              "S/10",
+              "Math.min(10,T+L)/10"
+            ],
+            "final": "0.4*E+0.2*S+0.4*Math.min(10,T+L)+B",
+            "checks": [
+              [
+                "E>=5",
+                "examen scris ≥ 5"
+              ],
+              [
+                "F>=5",
+                "media ≥ 5"
+              ]
+            ],
+            "round": false
+          },
+          "fmi": [
+            {
+              "id": "e4a49bfd-0d51-4264-ba10-dc816857472b",
+              "path": "/uploads/5dcc0f44-4a75-4da9-9650-d1651ec69fcc.pdf",
+              "updated": "2026-10-12T10:39:41.000Z",
+              "signed": "2026-09-30"
+            }
+          ]
+        },
+        {
+          "id": "ps",
+          "short": "PS",
+          "name": "Probabilități și statistică",
+          "color": "#82C795",
+          "credits": 5,
+          "exam": "E",
+          "teachers": "Curs și laborator: Mihai Bucataru.",
+          "parts": [
+            {
+              "label": "Laborator",
+              "w": 30,
+              "what": "Activitate, teme și proiect: formulezi matematic o problemă concretă și o rezolvi cu statistică inferențială. Contează și un referat, proiect sau studiu de caz."
+            },
+            {
+              "label": "Parțial",
+              "w": 30,
+              "what": "Lucrare scrisă pe parcursul semestrului."
+            },
+            {
+              "label": "Examen",
+              "w": 40,
+              "what": "Examenul final. Tabelul din fișă îl trece ca oral, dar textul de sub tabel spune că examenul e probă scrisă."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Nota la examen ≥ 5",
+            "Nota finală ≥ 5"
+          ],
+          "formula": "0,3 × laborator + 0,3 × parțial + 0,4 × examen",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "P",
+                "label": "Parțial",
+                "max": 10,
+                "part": 1
+              },
+              {
+                "k": "E",
+                "label": "Examen",
+                "max": 10,
+                "part": 2
+              }
+            ],
+            "fill": [
+              "L/10",
+              "P/10",
+              "E/10"
+            ],
+            "final": "0.3*L+0.3*P+0.4*E",
+            "checks": [
+              [
+                "E>=5",
+                "examen ≥ 5"
+              ],
+              [
+                "F>=5",
+                "nota finală ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "5fb0bf3e-6fa3-4efa-a3d8-5f51f50d6013",
+              "path": "/uploads/1067a9b2-f551-4137-9755-99117356d18c.pdf",
+              "updated": "2026-10-09T12:12:45.000Z",
+              "signed": "2026-09-30"
+            }
+          ]
+        },
+        {
+          "id": "sabd",
+          "short": "SABD",
+          "name": "Sisteme avansate de baze de date",
+          "color": "#A99BE4",
+          "credits": 5,
+          "exam": "E",
+          "exams": [
+            {
+              "date": "2027-02-08",
+              "label": "Examen"
+            }
+          ],
+          "teachers": "Curs și laborator, pe toate seriile: Lect. dr. Gabriela Mihai, Lect. dr. Natalia Gabriela Ozunu, Lect. dr. Silviu Laurențiu Vasile.",
+          "parts": [
+            {
+              "label": "Curs",
+              "w": 10,
+              "what": "Puncte bonus pe parcurs: teme date la curs și activitate la curs."
+            },
+            {
+              "label": "Examen",
+              "w": 80,
+              "what": "Probă practică la calculator, cu 1 punct din oficiu. Verifică dacă aplici împreună teoria și practica de peste semestru."
+            },
+            {
+              "label": "Laborator",
+              "w": 10,
+              "what": "Puncte bonus pe parcurs: teme date la laborator și activitate la laborator."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Nota finală ≥ 5"
+          ],
+          "formula": "0,1 × curs + 0,8 × examen + 0,1 × laborator",
+          "notes": [
+            "Punctajul de pe parcurs nu se reportează de la un an universitar la altul.",
+            "Pe cursuri.fmi.unibuc.ro, fișa seriei 25 e listată ca „Sisteme de gestiune a bazelor de date”, dar în PDF scrie Sisteme avansate de baze de date."
+          ],
+          "calc": {
+            "inputs": [
+              {
+                "k": "C",
+                "label": "Curs",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "E",
+                "label": "Examen",
+                "max": 10,
+                "part": 1
+              },
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 2
+              }
+            ],
+            "fill": [
+              "C/10",
+              "E/10",
+              "L/10"
+            ],
+            "final": "0.1*C+0.8*E+0.1*L",
+            "checks": [
+              [
+                "F>=5",
+                "nota finală ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "037ed6a3-0340-4ea8-b24f-e73a254e6b64",
+              "path": "/uploads/b0e3fb7b-b4d9-4b2f-9ac0-d7ad329dec9b.pdf",
+              "updated": "2026-10-12T20:16:04.000Z",
+              "signed": "2026-10-07"
+            }
+          ]
+        },
+        {
+          "id": "pf",
+          "short": "PF",
+          "name": "Programare funcțională",
+          "color": "#70C8CC",
+          "credits": 4,
+          "exam": "E",
+          "teachers": "Curs și laborator: Lect. dr. Ana-Cristina Iova, Conf. dr. Denisa Diaconescu.",
+          "parts": [
+            {
+              "label": "Examen",
+              "w": 80,
+              "what": "Examen scris tip grilă. Folosești concepte de programare funcțională pe probleme ca acelea de la curs și laborator."
+            },
+            {
+              "label": "Laborator",
+              "w": 20,
+              "what": "Evaluare continuă pe parcursul semestrului."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Nota finală ≥ 5"
+          ],
+          "formula": "0,8 × examen + 0,2 × laborator",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Examen",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 1
+              }
+            ],
+            "fill": [
+              "E/10",
+              "L/10"
+            ],
+            "final": "0.8*E+0.2*L",
+            "checks": [
+              [
+                "F>=5",
+                "nota finală ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "8075d435-e245-4df8-a7ea-8be5741b58c3",
+              "path": "/uploads/3d474c1b-29b1-4224-b0d4-1457dceacf9e.pdf",
+              "updated": "2026-10-09T12:33:14.000Z",
+              "signed": "2026-09-30"
+            }
+          ]
+        },
+        {
+          "id": "so",
+          "short": "SO",
+          "name": "Sisteme de operare",
+          "color": "#E7D083",
+          "credits": 4,
+          "exam": "E",
+          "teachers": "Curs și laborator: Prof. dr. Paul Irofti.",
+          "points": true,
+          "parts": [
+            {
+              "label": "Lucrare scrisă",
+              "w": 50,
+              "what": "Până la 50 de puncte: concepte și algoritmi de la curs, plus analiza și adaptarea lor la o problemă dată."
+            },
+            {
+              "label": "Laborator",
+              "w": 50,
+              "what": "Până la 40 de puncte pentru activitatea și testele de laborator, plus până la 20 pentru proiectul în echipă, prezentat la laborator. Contează cel mult 50."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Prezență și activitate la primele 12 laboratoare, obligatoriu",
+            "Minimum 25 de puncte la laborator",
+            "Minimum 25 de puncte la lucrarea scrisă",
+            "Minimum 50 de puncte în total, adică nota 5"
+          ],
+          "formula": "(puncte lucrare + min(50, puncte laborator)) / 10, rotunjit la întreg",
+          "notes": [
+            "Laboratorul se promovează doar în semestrul I, la orele de laborator, nu la cele de proiect. Nu se recuperează înainte de restanță și nici în semestrul II.",
+            "Fișa trece 5 credite; planul de învățământ 2026–2027 trece 4."
+          ],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Lucrare scrisă",
+                "max": 50,
+                "part": 0
+              },
+              {
+                "k": "A",
+                "label": "Activitate laborator",
+                "max": 40,
+                "part": 1
+              },
+              {
+                "k": "P",
+                "label": "Proiect",
+                "max": 20,
+                "part": 1
+              }
+            ],
+            "fill": [
+              "E/50",
+              "Math.min(50,A+P)/50"
+            ],
+            "final": "(E+Math.min(50,A+P))/10",
+            "checks": [
+              [
+                "E>=25",
+                "lucrare ≥ 25 puncte"
+              ],
+              [
+                "Math.min(50,A+P)>=25",
+                "laborator ≥ 25 puncte"
+              ],
+              [
+                "F>=5",
+                "total ≥ 50 puncte"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "6986dc0a-0e1d-4f8d-a59e-cb0b62dcc91f",
+              "path": "/uploads/03ea605b-7f82-4f40-8c9e-869fcde123f5.pdf",
+              "updated": "2026-10-12T08:13:42.000Z",
+              "signed": "2026-09-30"
+            }
+          ]
+        },
+        {
+          "id": "net",
+          "short": "ASP.NET",
+          "name": "Dezvoltarea aplicațiilor web în ASP.NET și C#",
+          "color": "#84A8E7",
+          "credits": 5,
+          "exam": "V",
+          "optional": true,
+          "teachers": "Curs și laborator: Lect. dr. Cezara Lamba-Benegui.",
+          "parts": [
+            {
+              "label": "Examen",
+              "w": 60,
+              "what": "Pe calculator, în două părți: întrebări tehnice din materia de curs și exerciții practice, ambele în stil de interviu. Are 1 punct din oficiu."
+            },
+            {
+              "label": "Proiect",
+              "w": 40,
+              "what": "Proiect în echipă, cu un raport despre cum ați lucrat: împărțirea sarcinilor, sprinturile, timpul. Se cer Git și un tool de gestionare a sarcinilor, iar fiecare membru își prezintă partea, în termen. Are 1 punct din oficiu."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Minimum 8 prezențe la laborator, ca să intri în examen și să poți prezenta proiectul",
+            "Examen ≥ 5: operațiile de bază pe baza de date în ASP.NET Core",
+            "Proiect ≥ 5: e suficient un proiect făcut parțial"
+          ],
+          "formula": "0,6 × examen + 0,4 × proiect",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Examen",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "P",
+                "label": "Proiect",
+                "max": 10,
+                "part": 1
+              }
+            ],
+            "fill": [
+              "E/10",
+              "P/10"
+            ],
+            "final": "0.6*E+0.4*P",
+            "checks": [
+              [
+                "E>=5",
+                "examen ≥ 5"
+              ],
+              [
+                "P>=5",
+                "proiect ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "8acc9360-9802-42f2-9593-fa1961b24d1d",
+              "path": "/uploads/6e299272-0b61-4b3c-897f-c1ac3401945c.pdf",
+              "updated": "2026-10-05T11:52:39.000Z",
+              "signed": "2026-05-10"
+            }
+          ]
+        },
+        {
+          "id": "go",
+          "short": "Go",
+          "name": "Dezvoltarea aplicațiilor web în Go",
+          "color": "#EBA57C",
+          "credits": 5,
+          "exam": "V",
+          "optional": true,
+          "teachers": "Curs: Petrică Iulian Voicu. Laborator: Răzvan Alexandru Anghel, Ioan Maxim.",
+          "parts": [
+            {
+              "label": "Curs",
+              "w": 60,
+              "what": "Probă scrisă, la calculator. Contează și participarea activă și testele scurte de la finalul cursurilor."
+            },
+            {
+              "label": "Laborator",
+              "w": 40,
+              "what": "Proiect în echipe de câte doi: un portal web cu codul pe GitHub, ținut la zi, și găzduit online. Frontendul poate fi în orice, de exemplu Flutter sau React. Se adună și punctajele de la problemele din fiecare laborator."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Minimum 8 prezențe la laborator, ca să intri în examen",
+            "Nota la curs ≥ 5",
+            "Nota la laborator ≥ 5: măcar un CRUD în Go peste baza de date"
+          ],
+          "formula": "0,6 × curs + 0,4 × laborator",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "C",
+                "label": "Curs",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 1
+              }
+            ],
+            "fill": [
+              "C/10",
+              "L/10"
+            ],
+            "final": "0.6*C+0.4*L",
+            "checks": [
+              [
+                "C>=5",
+                "curs ≥ 5"
+              ],
+              [
+                "L>=5",
+                "laborator ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "15b9e31c-aaff-4f6c-b6a3-a598759c9242",
+              "path": "/uploads/3a88faaf-5281-4660-9d4b-fec442d18afd.pdf",
+              "updated": "2026-10-23T08:59:45.000Z",
+              "signed": "2026-10-18"
+            }
+          ]
+        },
+        {
+          "id": "dj",
+          "short": "Django",
+          "name": "Dezvoltarea aplicațiilor web cu Django",
+          "color": "#B4D088",
+          "exam": "V",
+          "optional": true,
+          "teachers": "Curs și laborator: Ciocan I, după orarul FMI.",
+          "missing": "Fișa disciplinei nu e încă pe cursuri.fmi.unibuc.ro. Când apare, pagina o semnalează aici.",
+          "fmi": []
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Semestrul II",
+      "note": "Fișele pentru semestrul II se mai pot schimba până în februarie. Multe sunt încă din anii trecuți, așa că uită-te la data fiecăreia.",
+      "session": {
+        "from": "2027-06-07",
+        "to": "2027-06-27",
+        "off": {
+          "2027-06-20": "Rusalii",
+          "2027-06-21": "Rusalii"
+        }
+      },
+      "courses": [
+        {
+          "id": "ia",
+          "short": "IA",
+          "name": "Inteligență artificială",
+          "color": "#A99BE4",
+          "credits": 5,
+          "exam": "E",
+          "teachers": "Curs: Prof. dr. Radu Ionescu, Conf. dr. Bogdan Alexe. Seminar: Asist. drd. Vlad Hondru, Asist. drd. Miruna Zăvelcă.",
+          "parts": [
+            {
+              "label": "Examen",
+              "w": 50,
+              "what": "Lucrare scrisă: redactare plus test grilă."
+            },
+            {
+              "label": "Laborator",
+              "w": 50,
+              "what": "Activitate la laborator, prezentarea proiectelor de laborator sau test de laborator."
+            }
+          ],
+          "bonus": "Seminarul dă bonus la notă, pentru activitate, lucrare scrisă sau test grilă, după regulile anunțate la primul curs.",
+          "pass": [
+            "Laborator ≥ 5",
+            "Examen ≥ 5",
+            "Nota finală ≥ 5"
+          ],
+          "formula": "0,5 × examen + 0,5 × laborator + bonus de la seminar",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Examen",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 1
+              },
+              {
+                "k": "B",
+                "label": "Bonus seminar, în puncte",
+                "max": 2
+              }
+            ],
+            "fill": [
+              "E/10",
+              "L/10"
+            ],
+            "final": "0.5*E+0.5*L+B",
+            "checks": [
+              [
+                "E>=5",
+                "examen ≥ 5"
+              ],
+              [
+                "L>=5",
+                "laborator ≥ 5"
+              ],
+              [
+                "F>=5",
+                "nota finală ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "fded0b3b-6188-4f5f-b9eb-3b6e6af8db92",
+              "path": "/uploads/89b13021-038f-4f3f-9c39-7b15a62128eb.pdf",
+              "updated": "2026-04-15T07:31:55.000Z",
+              "signed": "2026-02-01"
+            },
+            {
+              "id": "8dc596d5-a488-4f8f-a260-26f295dd294f",
+              "path": "/uploads/d9453edd-c562-4f9a-b4aa-fbac0903154e.pdf",
+              "updated": "2026-02-24T13:48:57.000Z",
+              "signed": "2026-02-01"
+            }
+          ]
+        },
+        {
+          "id": "aa",
+          "short": "AA",
+          "name": "Algoritmi avansați",
+          "color": "#E397B8",
+          "credits": 5,
+          "exam": "E",
+          "teachers": "Curs: Prof. dr. Mihai-Sorin Stupariu, Lect. dr. Ștefan Popescu. Seminar și laborator: Popescu, Asist. drd. Adrian Miclăuș.",
+          "parts": [
+            {
+              "label": "Examen scris",
+              "w": 50,
+              "what": "Conceptele fundamentale și aplicațiile lor. Seminarul intră tot aici: răspunsurile de la seminar pot aduce bonificații la punctajul de curs."
+            },
+            {
+              "label": "Laborator",
+              "w": 50,
+              "what": "Teme, fiecare cu termen limită. Contează doar cele predate la timp și prezentate."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Nota finală ≥ 5"
+          ],
+          "formula": "0,5 × examen + 0,5 × laborator",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Examen scris",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 1
+              }
+            ],
+            "fill": [
+              "E/10",
+              "L/10"
+            ],
+            "final": "0.5*E+0.5*L",
+            "checks": [
+              [
+                "F>=5",
+                "nota finală ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "262f400c-e353-4a82-9e98-1fca72c44c87",
+              "path": "/uploads/57c81878-d330-4f05-81fe-6ca58c03f46b.pdf",
+              "updated": "2025-10-07T09:51:21.000Z",
+              "signed": "2025-09-30"
+            }
+          ]
+        },
+        {
+          "id": "flp",
+          "short": "FLP",
+          "name": "Fundamentele limbajelor de programare",
+          "color": "#70C8CC",
+          "credits": 5,
+          "exam": "E",
+          "teachers": "Curs și laborator: Lect. dr. Claudia-Elena Chiriță, Conf. dr. Andrei Sipoș.",
+          "parts": [
+            {
+              "label": "Examen scris",
+              "w": 80,
+              "what": "Contează aplicarea corectă a noțiunilor, cât de bine ai înțeles conceptele și dacă te încadrezi în timp."
+            },
+            {
+              "label": "Laborator",
+              "w": 20,
+              "what": "Evaluare continuă pe parcursul semestrului."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Problemele de la examen trebuie să adune minimum 5 puncte"
+          ],
+          "formula": "0,8 × examen + 0,2 × laborator",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Examen scris",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 1
+              }
+            ],
+            "fill": [
+              "E/10",
+              "L/10"
+            ],
+            "final": "0.8*E+0.2*L",
+            "checks": [
+              [
+                "E>=5",
+                "examen ≥ 5 puncte"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "b4dfc013-b4fe-43ef-9819-7c2c0577fdde",
+              "path": "/uploads/4946b1ff-d699-4590-9869-eeeecac95862.pdf",
+              "updated": "2026-10-11T18:39:26.000Z",
+              "signed": "2026-10-11"
+            }
+          ]
+        },
+        {
+          "id": "mds",
+          "short": "MDS",
+          "name": "Metode de dezvoltare software",
+          "color": "#EBA57C",
+          "credits": 4,
+          "exam": "E",
+          "teachers": "Curs: Prof. dr. Alin Ștefănescu. Laborator: Drd. Rareș Cristea.",
+          "parts": [
+            {
+              "label": "Referat",
+              "w": 10,
+              "what": "Referat individual pe o temă apropiată de curs.",
+              "link": "https://is.gd/referat_MDS"
+            },
+            {
+              "label": "Proiect",
+              "w": 90,
+              "what": "Proiect în echipă, prezentat la laborator, cu documentație. Contează și cât de bine explici cum ați dezvoltat aplicația.",
+              "link": "https://is.gd/barem_lab_MDS"
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Media ponderată ≥ 5"
+          ],
+          "formula": "0,1 × referat + 0,9 × proiect, rotunjit la întreg",
+          "notes": [
+            "Fișa e din 2023 și platforma o marchează ca neactualizată. Planul 2026–2027 trece 4 credite, fișa 5."
+          ],
+          "calc": {
+            "inputs": [
+              {
+                "k": "R",
+                "label": "Referat",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "P",
+                "label": "Proiect",
+                "max": 10,
+                "part": 1
+              }
+            ],
+            "fill": [
+              "R/10",
+              "P/10"
+            ],
+            "final": "0.1*R+0.9*P",
+            "checks": [
+              [
+                "R>=5",
+                "media rotunjită ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "a70b0a5b-b92e-475a-a8ca-5f7136a0af91",
+              "path": "/uploads/c4811f6d-bb30-4a50-b1be-e8c1810c4a97.pdf",
+              "updated": null,
+              "signed": "2023-10-12"
+            }
+          ]
+        },
+        {
+          "id": "afia",
+          "short": "AFIA",
+          "name": "Algoritmi fundamentali pentru inteligență artificială",
+          "color": "#82C795",
+          "credits": 4,
+          "exam": "E",
+          "teachers": "Curs, seminar și laborator: Prof. dr. Paul Irofti, Conf. dr. Andrei Pătrașcu, Prof. dr. Cristian Rusu.",
+          "parts": [
+            {
+              "label": "Examen scris",
+              "w": 50,
+              "what": "Examen scris final: înțelegi problemele și le rezolvi."
+            },
+            {
+              "label": "Seminar",
+              "w": 10,
+              "what": "Activitate la seminar, rezolvare de probleme."
+            },
+            {
+              "label": "Laborator",
+              "w": 40,
+              "what": "Programele pe care le scrii sunt testate."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Nota 5 la examenul final",
+            "Nota 5 la testele de laborator"
+          ],
+          "formula": "0,5 × examen + 0,1 × seminar + 0,4 × laborator",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Examen scris",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "S",
+                "label": "Seminar",
+                "max": 10,
+                "part": 1
+              },
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 2
+              }
+            ],
+            "fill": [
+              "E/10",
+              "S/10",
+              "L/10"
+            ],
+            "final": "0.5*E+0.1*S+0.4*L",
+            "checks": [
+              [
+                "E>=5",
+                "examen ≥ 5"
+              ],
+              [
+                "L>=5",
+                "laborator ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "a48d48c8-4246-4420-afcb-dcf0ea242edf",
+              "path": "/uploads/d167be9e-3ded-4265-87e2-7bda33a4c0af.pdf",
+              "updated": "2026-10-12T09:14:19.000Z",
+              "signed": "2026-09-30"
+            }
+          ]
+        },
+        {
+          "id": "pao",
+          "short": "PAO",
+          "name": "Programare avansată pe obiecte în Java",
+          "color": "#84A8E7",
+          "credits": 5,
+          "exam": "E",
+          "teachers": "Curs, laborator și proiect: Conf. dr. Radu Boriga.",
+          "parts": [
+            {
+              "label": "Probă scrisă",
+              "w": 50,
+              "what": "Evaluarea finală, scrisă."
+            },
+            {
+              "label": "Laborator",
+              "w": 25,
+              "what": "Probă practică de laborator. Contează prezența și activitatea."
+            },
+            {
+              "label": "Proiect",
+              "w": 25,
+              "what": "Tema de proiect, verificată la final."
+            }
+          ],
+          "bonus": "",
+          "pass": [
+            "Fiecare dintre cele trei note ≥ 5, nerotunjită, adică cel puțin jumătate din cerințe rezolvate",
+            "Media ponderată, rotunjită, ≥ 5"
+          ],
+          "formula": "0,5 × scris + 0,25 × laborator + 0,25 × proiect, rotunjit la întreg",
+          "notes": [],
+          "calc": {
+            "inputs": [
+              {
+                "k": "E",
+                "label": "Probă scrisă",
+                "max": 10,
+                "part": 0
+              },
+              {
+                "k": "L",
+                "label": "Laborator",
+                "max": 10,
+                "part": 1
+              },
+              {
+                "k": "P",
+                "label": "Proiect",
+                "max": 10,
+                "part": 2
+              }
+            ],
+            "fill": [
+              "E/10",
+              "L/10",
+              "P/10"
+            ],
+            "final": "0.5*E+0.25*L+0.25*P",
+            "checks": [
+              [
+                "E>=5",
+                "scris ≥ 5"
+              ],
+              [
+                "L>=5",
+                "laborator ≥ 5"
+              ],
+              [
+                "P>=5",
+                "proiect ≥ 5"
+              ],
+              [
+                "R>=5",
+                "media rotunjită ≥ 5"
+              ]
+            ],
+            "round": true
+          },
+          "fmi": [
+            {
+              "id": "56b41152-313f-42f0-9cad-e50559a141f7",
+              "path": "/uploads/cdec9435-15c9-4e93-b8d8-bdf4ca0f72fa.pdf",
+              "updated": "2025-10-07T20:17:30.000Z",
+              "signed": "2025-09-30"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

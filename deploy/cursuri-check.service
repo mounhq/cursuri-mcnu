@@ -1,0 +1,16 @@
+[Unit]
+Description=Cursuri 252: verifică fișele disciplinelor pe cursuri.fmi.unibuc.ro
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=orar
+WorkingDirectory=/srv/cursuri
+EnvironmentFile=-/srv/cursuri/.env
+ExecStart=/usr/bin/python3 tools/check.py
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+TimeoutStartSec=3min

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fundal MCNU: M și U mari în colțuri, O și A punctate, grilă fină, mijlocul liber">
+<rect width="1920" height="1080" fill="#0B0B0C"></rect>
+<path transform="translate(-120 600) scale(6)" d="M0 100V0H24L50 50L76 0H100V100H76V50L50 100L24 50V100Z" fill="#161619"></path>
+<path transform="translate(1500 -216) scale(6)" d="M0 0H24V50A26 26 0 0 0 76 50V0H100V50A50 50 0 0 1 0 50Z" fill="#161619"></path>
+<path d="M120 0V1080M240 0V1080M360 0V1080M480 0V1080M600 0V1080M720 0V1080M840 0V1080M960 0V1080M1080 0V1080M1200 0V1080M1320 0V1080M1440 0V1080M1560 0V1080M1680 0V1080M1800 0V1080M0 120H1920M0 240H1920M0 360H1920M0 480H1920M0 600H1920M0 720H1920M0 840H1920M0 960H1920" fill="none" stroke="#1D1D21" style="stroke-width: 1"></path>
+<path d="M592 240H608M600 232V248M1312 240H1328M1320 232V248M592 840H608M600 832V848M1312 840H1328M1320 832V848M952 120H968M960 112V128M952 960H968M960 952V968M232 480H248M240 472V488M1672 480H1688M1680 472V488" fill="none" stroke="#55555C" style="stroke-width: 1.5"></path>
+<g fill="none" stroke="#FF4B1F" style="stroke-width: 3; stroke-dasharray: 14 14">
+<polygon points="99.6,284.4 232.8,-68.4 319.2,-68.4 452.4,284.4 366.0,284.4 276.0,50.4 186.0,284.4"></polygon>
+<circle cx="1640" cy="900" r="240"></circle><circle cx="1640" cy="900" r="125"></circle>
+</g>
+</svg>

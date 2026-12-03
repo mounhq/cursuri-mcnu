@@ -1,0 +1,490 @@
+/* mcnu design system: shared across the mcnu.ro services (cursuri, orar-andrei, prezenta, puncte-sabd,
+   teste-anca, call, watch). MCNU brand kit v1.3 (November 2026):
+   - Ink #0B0B0C / Bone #EDEBE6, square corners, JetBrains Mono for all text, Basement Grotesque Black
+     for titles (uppercase; the ș/ț-patched file, so Romanian titles stay in the display face).
+   - The accent is set per service with data-service on <html> (Vermilion on mcnu.ro). On the light
+     theme the accent is a fill or decoration only, never text: text uses --accent-text, which is the
+     accent on Ink and Ink on Bone.
+   - Errors are Vermilion on every service. On the light theme, error text is Ink with a Vermilion mark
+     (--error-text for the text, --error for marks and borders).
+   - Light (Bone) and dark (Ink) follow the system or the mcnu-theme cookie.
+   - Background (v1.3): the calm one (grid + one dotted O). On Ink it is brand/fundal.svg, the service's
+     own file with the dotted O in its accent (sync.sh copies it); on Bone the grey one for every service.
+     A subdomain never uses the Vermilion art: there Vermilion means error.
+   - Christmas edition (1 Dec – 6 Jan, dark only): data-season="craciun" swaps the wordmark.
+   The kit's own component classes (mcnu-btn, mcnu-card…) ship next to this file in
+   brand/mcnu-components.css for new pages; the mc-* classes below are the same look for the existing ones.
+   Assets expected next to this file: fonts/*.woff2 and brand/*. */
+
+/* ---------- fonts (self-hosted, OFL: fonts/*-OFL.txt) ---------- */
+@font-face {
+  font-family: 'MCNU Display';
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/basement-grotesque-black-ro.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Kets';
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/noto-sans-math-kets.woff2') format('woff2');
+}
+
+/* ---------- tokens (brand kit v1.2: tokens/mcnu.css, tokens.json) ---------- */
+:root {
+  color-scheme: light dark;
+  --brand-ink: #0B0B0C;
+  --brand-bone: #EDEBE6;
+  --brand-vermilion: #FF4B1F;
+  --grey-400: #9A978F;
+  --grey-600: #5C5A55;
+  --accent-pink: #FF5FA8;
+  --accent-amber: #FFB81F;
+  --accent-violet: #9B7BFF;
+  --accent-cyan: #2ED3E6;
+  --accent-mint: #2EE6A0;
+  --accent-lime: #C8FF2E;
+  --accent-cobalt: #5C8AFF;
+
+  /* light: Bone ground, Ink type */
+  --ground: var(--brand-bone);
+  --text: var(--brand-ink);
+  --text-muted: var(--grey-600);
+  --text-body: #3A3835;
+  --surface: #E2DFD8;
+  --hairline: #D8D5CD;
+  --control-border: var(--grey-600);
+  --disabled: #8A877F;
+  --disabled-border: var(--grey-400);
+  --error: var(--brand-vermilion);
+  --error-text: var(--brand-ink);
+  --on-accent: var(--brand-ink);
+  --accent: var(--brand-vermilion);
+  --accent-text: var(--text);
+  --card-border: var(--text);
+  --art: url('brand/mcnu-fundal-linistit-deschis.svg');
+
+  /* the names the services already use, mapped onto the brand tokens */
+  --paper: var(--ground);
+  --fade: var(--surface);
+  --raised: var(--surface);
+  --tile: var(--surface);
+  --ink: var(--text);
+  --soft: var(--text-body);
+  --muted: var(--text-muted);
+  --faint: var(--text-muted);
+  --hair: var(--hairline);
+  --field: var(--control-border);
+  --shadow: transparent;
+  --accent-ink: var(--on-accent);
+  --accent-deco: var(--accent);
+  --grain: none;
+
+  --font-display: 'MCNU Display', 'Arial Black', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-text: var(--font-mono);
+  --font-ket: 'Noto Kets', var(--font-mono);
+
+  --measure: 54rem;
+  --measure-text: 65ch;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
+
+  /* web scale (brand book p.9): display 44→96, title 32→56, heading 20→26, text 16 */
+  --step-display: clamp(2.75rem, 1.55rem + 5.4vw, 6rem);
+  --step-title: clamp(2rem, 1.41rem + 2.6vw, 3.5rem);
+  --step-heading: clamp(1.25rem, 1.1rem + 0.64vw, 1.625rem);
+  --fs-title: var(--step-title);
+  --fs-lede: 1.125rem;
+  --fs-body: 1rem;
+  --fs-meta: 0.875rem;
+
+  /* wordmark: 24px letters = 104px wide, above the 96px brand minimum */
+  --mark-h: 1.5rem;
+}
+/* accent per service (brand kit v1.2, css/mcnu-components.css) */
+[data-service='cursuri'] { --accent: var(--accent-pink); }
+[data-service='orar-andrei'] { --accent: var(--accent-amber); }
+[data-service='teste-anca'] { --accent: var(--accent-violet); }
+[data-service='call'] { --accent: var(--accent-cyan); }
+[data-service='puncte-sabd'] { --accent: var(--accent-mint); }
+[data-service='prezenta'] { --accent: var(--accent-lime); }
+[data-service='watch'] { --accent: var(--accent-cobalt); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ground: var(--brand-ink);
+    --text: var(--brand-bone);
+    --text-muted: var(--grey-400);
+    --text-body: #C9C6BF;
+    --surface: #121214;
+    --hairline: #2A2A2E;
+    --control-border: var(--grey-400);
+    --disabled: #6B6964;
+    --disabled-border: var(--grey-600);
+    --error-text: var(--brand-vermilion);
+    --accent-text: var(--accent);
+    --card-border: var(--hairline);
+    --art: url('brand/fundal.svg');
+  }
+}
+:root[data-theme='dark'] {
+  --ground: var(--brand-ink);
+  --text: var(--brand-bone);
+  --text-muted: var(--grey-400);
+  --text-body: #C9C6BF;
+  --surface: #121214;
+  --hairline: #2A2A2E;
+  --control-border: var(--grey-400);
+  --disabled: #6B6964;
+  --disabled-border: var(--grey-600);
+  --error-text: var(--brand-vermilion);
+  --accent-text: var(--accent);
+  --card-border: var(--hairline);
+  --art: url('brand/fundal.svg');
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control-border) var(--ground);
+  background: var(--ground);
+}
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--text-body);
+  font: 400 var(--fs-body) / 1.65 var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* brand background art on a fixed layer (background-attachment: fixed is ignored on iOS) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--art) center / cover no-repeat;
+}
+img, svg, canvas { max-width: 100%; }
+a { color: inherit; }
+.mc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--text); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+input, textarea { caret-color: var(--text); }
+
+/* ---------- layout ---------- */
+.mc-wrap {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: 24px;
+  padding-block: clamp(1.5rem, 5vh, 2.75rem) clamp(2rem, 6vh, 3.5rem);
+}
+@media (min-width: 960px) { .mc-wrap { padding-inline: 56px; } }
+.mc-wrap.is-narrow { max-width: calc(40rem + 2 * 56px); }
+/* data-dense pages (a calendar, a timetable grid): more room */
+.mc-wrap.is-wide { max-width: calc(60rem + 2 * 56px); }
+.mc-text { max-width: var(--measure-text); }
+
+/* ---------- topline: the wordmark, the service name, the clock ---------- */
+.mc-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 8vh, 4.5rem);
+  font: 500 var(--fs-meta) / 1 var(--font-mono);
+  color: var(--text-muted);
+}
+.mc-brand { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+/* phones (< 640px): the clock keeps only the time, so "MCNU / service" has room */
+@media (max-width: 639px) { .mc-city { display: none; } }
+/* the MCNU wordmark. Markup: <a class="mc-home" href="https://mcnu.ro" aria-label="mcnu.ro"></a>
+   The SVG is a mask, so it takes the theme's ink: Ink on Bone, Bone on Ink. The logo never takes the accent. */
+.mc-home {
+  display: inline-block;
+  flex: none;
+  width: calc(var(--mark-h) * 4.32);
+  height: var(--mark-h);
+  font-size: 0;
+  color: transparent;
+  text-decoration: none;
+  background-color: var(--text);
+  -webkit-mask: url('brand/mcnu-wordmark.svg') center / contain no-repeat;
+  mask: url('brand/mcnu-wordmark.svg') center / contain no-repeat;
+}
+.mc-home:focus-visible { outline-offset: 6px; }
+/* "MCNU / cursuri": the service name next to the logo, in the accent (Ink on the light theme) */
+.mc-service {
+  font: 500 15px / 1 var(--font-mono);
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+.mc-ket { font-family: var(--font-ket); color: var(--accent-text); }
+.mc-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  white-space: nowrap;
+}
+.mc-clock time {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+/* 44px touch target around a 16px glyph, without moving the line */
+.mc-theme {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.mc-theme:hover { color: var(--text); }
+.mc-theme svg { width: 1rem; height: 1rem; }
+
+/* ---------- Christmas edition: 1 Dec – 6 Jan, dark only ----------
+   The seasonal logo keeps the letters at the wordmark's size; the hat and the snow sit outside
+   the letter box (viewBox -26 -66 466 178 vs letters 0 0 432 100), so negative margins keep the
+   topline height unchanged. The services are tools that scroll: the seasonal background art
+   (garland over the topline, big flakes behind titles, white snow at the bottom of the viewport)
+   would sit under text, so they keep the regular dark art and only the logo changes.
+   brand/mcnu-fundal-craciun.svg is shipped for pages that have room for it. */
+@media (prefers-color-scheme: dark) {
+  :root[data-season='craciun']:not([data-theme='light']) .mc-home {
+    width: calc(var(--mark-h) * 4.66);
+    height: calc(var(--mark-h) * 1.78);
+    margin: calc(var(--mark-h) * -0.66) 0 calc(var(--mark-h) * -0.12) calc(var(--mark-h) * -0.26);
+    background: url('brand/mcnu-logo-craciun.svg') center / contain no-repeat;
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+:root[data-season='craciun'][data-theme='dark'] .mc-home {
+  width: calc(var(--mark-h) * 4.66);
+  height: calc(var(--mark-h) * 1.78);
+  margin: calc(var(--mark-h) * -0.66) 0 calc(var(--mark-h) * -0.12) calc(var(--mark-h) * -0.26);
+  background: url('brand/mcnu-logo-craciun.svg') center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* ---------- type ---------- */
+.mc-eyebrow {
+  margin: 0 0 0.9rem;
+  font: 500 var(--fs-meta) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.mc-title {
+  margin: 0;
+  color: var(--text);
+  font: 900 var(--step-title) / 0.95 var(--font-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* hero pages (an event, a course list, a timetable): display size, 44 → 96px */
+.mc-title.is-display { font-size: var(--step-display); }
+.mc-lede {
+  margin: 1.25rem 0 0;
+  max-width: var(--measure-text);
+  color: var(--text-body);
+  font-size: var(--fs-lede);
+  line-height: 1.6;
+}
+.mc-label {
+  font: 500 var(--fs-meta) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.mc-meta { font: 400 var(--fs-meta) / 1.5 var(--font-mono); color: var(--text-muted); }
+/* error line (mcnu-error): × in Vermilion on Ink; on Bone, Ink text after a 12px Vermilion square */
+.mc-error { display: flex; align-items: baseline; gap: 8px; font: 400 0.8125rem / 1.5 var(--font-mono); color: var(--error-text); }
+.mc-error::before { content: '\00D7'; flex: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .mc-error { align-items: center; font-weight: 500; }
+  :root:not([data-theme='dark']) .mc-error::before { content: ''; width: 12px; height: 12px; background: var(--error); }
+}
+:root[data-theme='light'] .mc-error { align-items: center; font-weight: 500; }
+:root[data-theme='light'] .mc-error::before { content: ''; width: 12px; height: 12px; background: var(--error); }
+
+/* links inside running text: the text colour, underlined; the accent only on hover, and only on Ink */
+.mc-text a, a.mc-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.mc-text a:hover, a.mc-link:hover { color: var(--accent-text); text-decoration-thickness: 2px; }
+
+/* ---------- rule ---------- */
+.mc-rule { height: 1px; border: 0; margin: clamp(2rem, 6vh, 3rem) 0; background: var(--hairline); }
+.mc-rule-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: clamp(2rem, 6vh, 3rem) 0 1.25rem;
+  color: var(--text-muted);
+}
+.mc-rule-label::after { content: ''; flex: 1; height: 1px; background: var(--hairline); }
+.mc-rule-label > span { font: 500 var(--fs-meta)/1 var(--font-mono); letter-spacing: 0.04em; }
+
+/* ---------- surfaces: square, 1px, no shadow ---------- */
+.mc-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: 0;
+  color: var(--text);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+@media (min-width: 640px) { .mc-card { padding: 32px; } }
+.mc-panel {
+  padding: 24px;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+}
+.mc-grid { display: grid; gap: 24px; }
+@media (min-width: 640px) { .mc-grid.is-2 { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- buttons (mcnu-btn): 48px, mono 15/500 ---------- */
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  font: 500 15px / 1 var(--font-mono);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.mc-btn:hover { background: var(--text); color: var(--ground); }
+.mc-btn:disabled, .mc-btn[aria-disabled='true'] { cursor: not-allowed; border: 1px dashed var(--disabled-border); background: transparent; color: var(--disabled); }
+/* the primary button: the accent fill, Ink letters; an Ink outline on the light theme */
+.mc-btn.is-accent {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme='dark']) .mc-btn.is-accent { border-color: var(--text); } }
+:root[data-theme='light'] .mc-btn.is-accent { border-color: var(--text); }
+.mc-btn.is-accent:hover { border-color: var(--text); background: var(--text); color: var(--ground); }
+.mc-btn.is-accent:disabled { border: 1px dashed var(--disabled-border); background: transparent; color: var(--disabled); }
+.mc-btn.is-ghost { border-color: transparent; }
+.mc-btn.is-ghost:hover { border-color: var(--text); }
+
+/* ---------- fields (mcnu-input) ---------- */
+.mc-field {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  font: 400 15px / 1.3 var(--font-mono);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--control-border);
+  border-radius: 0;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+textarea.mc-field { min-height: 112px; padding: 14px 16px; line-height: 1.6; resize: vertical; }
+.mc-field::placeholder { color: var(--text-muted); opacity: 1; }
+.mc-field:focus-visible { border-color: var(--text); outline: 2px solid var(--text); outline-offset: 2px; }
+.mc-field[aria-invalid='true'] { border: 2px solid var(--error); }
+.mc-field:disabled { border-style: dashed; border-color: var(--disabled-border); color: var(--disabled); }
+
+/* ---------- tags (mcnu-tag): square, 28px, mono 12/500 ---------- */
+.mc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 28px;
+  padding: 0 10px;
+  font: 500 12px / 1.2 var(--font-mono);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--control-border);
+  border-radius: 0;
+}
+.mc-pill.is-accent {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme='dark']) .mc-pill.is-accent { border-color: var(--text); } }
+:root[data-theme='light'] .mc-pill.is-accent { border-color: var(--text); }
+
+/* ---------- footer ---------- */
+.mc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin-top: clamp(2.5rem, 8vh, 4.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  font: 400 var(--fs-meta) / 1.4 var(--font-mono);
+  color: var(--text-muted);
+}
+.mc-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.mc-footer a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
+.mc-footer .mc-sep { margin-left: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
